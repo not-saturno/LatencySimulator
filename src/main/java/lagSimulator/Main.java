@@ -17,9 +17,11 @@ public class Main {
         server.connectClient(client3);
         server.connectClient(client4);
         server.connectClient(client5);
-        server.broadcastPacket("Hello World!");
+        Totals total = server.broadcastPacket("Hello World!");
+        System.out.println("Result: " + total);
         System.out.println("REPEATING...");
-        server.broadcastPacket("Hello, World!");
+        total = server.broadcastPacket("Hello, World!");
+        System.out.println("Result: " + total);
 
         context.close();
     }
