@@ -15,7 +15,7 @@ public class ScriptedLatency implements LatencyModel{
         List<Packet> fates = new ArrayList<>();
 
         for(int i = 0; i < source.size(); i++) {
-            fates.add(new Packet(latencies[i + 1 % source.size()], source.get(i)));
+            fates.add(new Packet(latencies[i % latencies.length], source.get(i)));
         }
 
         return fates;

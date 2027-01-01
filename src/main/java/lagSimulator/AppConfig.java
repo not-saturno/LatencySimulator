@@ -1,9 +1,6 @@
 package lagSimulator;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.*;
 
 import java.util.Random;
 
@@ -11,12 +8,13 @@ import java.util.Random;
 @ComponentScan
 public class AppConfig {
     @Bean
+    @Profile("test")
     public LatencyModel scriptedLatency() {
         return new ScriptedLatency(new int[]{40, 40, -100, 250, 40});
     }
 
     @Bean
-    @Primary
+    @Profile("main")
     public LatencyModel randomLatency() {
         return new RandomLatency(random());
     }
